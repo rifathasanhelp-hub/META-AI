@@ -1,26 +1,28 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050B09,50:0B1512,100:00E678&height=200&section=header&text=NEXO%20AI&fontSize=72&fontColor=00E678&fontAlignY=38&desc=Automated%20Termux%20Toolkit%20%E2%80%A2%20F-Droid%20%26%20Play%20Store%20Ready&descAlignY=60&descSize=16&descColor=F0FDF4" width="100%" alt="NEXO Banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050B09,50:0B1512,100:00E678&height=210&section=header&text=NEXO%20AI&fontSize=76&fontColor=00E678&fontAlignY=38&desc=Meta%20Provisioning%20Engine%20v3.1%20%E2%80%A2%20Automated%20Termux%20Toolkit&descAlignY=62&descSize=16&descColor=F0FDF4" width="100%" alt="NEXO AI Banner"/>
 
 <br/>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Termux-F--Droid%20%26%20Play%20Store-00E678?style=for-the-badge&logo=android&logoColor=050B09" alt="Termux Support"/>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-2563EB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Version-v2.5-FFC857?style=for-the-badge&logo=github&logoColor=050B09" alt="Version"/>
+  <img src="https://img.shields.io/badge/Python-3.10%20--%203.14%2B-2563EB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Engine-v3.1-FFC857?style=for-the-badge&logo=github&logoColor=050B09" alt="Version"/>
+  <img src="https://img.shields.io/badge/Setup-One--Click-00E678?style=for-the-badge&logo=gnubash&logoColor=050B09" alt="One-Click"/>
 </p>
 
 <p align="center">
-  <b>এক ক্লিকেই Termux-এ ইনস্টল করুন — নতুন ইউজারদের জন্য একদম সহজ গাইড।</b>
+  <b>Professional, high-speed, menu-driven automation suite for Android Termux.</b><br/>
+  <sub>Zero manual dependency setup · Universal Python compatibility · Smart auto-installer</sub>
 </p>
 
 </div>
 
 ---
 
-## 📱 ১. প্রথমবার Termux সেটআপ (নতুন ইউজারদের জন্য)
+## ⚡ One-Click Installation
 
-আপনি **F-Droid** অথবা **Google Play Store** — যেখান থেকেই Termux নামিয়ে থাকুন না কেন, প্রথমবার Termux খুলে নিচের **একটি কমান্ড** কপি করে পেস্ট করুন এবং `Enter` চাপুন:
+Open **Termux** (F-Droid or Google Play Store) and paste this single command. Everything downloads, configures, and launches automatically:
 
 ```bash
-termux-setup-storage && pkg update -y && pkg install -y git && rm -rf META-AI && git clone [https://github.com/rifathasanhelp-hub/META-AI.git](https://github.com/rifathasanhelp-hub/META-AI.git) && cd META-AI && bash setup.sh
+pkg update -y && pkg install -y git && rm -rf ~/META-AI && git clone [https://github.com/rifathasanhelp-hub/META-AI.git](https://github.com/rifathasanhelp-hub/META-AI.git) ~/META-AI && cd ~/META-AI && bash setup.sh
