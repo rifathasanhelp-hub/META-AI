@@ -2,8 +2,8 @@
 set +e
 
 # ============================================================
-#  NEXO AI — Universal Termux Auto Installer
-#  Supports: F-Droid Termux & Google Play Store Termux
+#  NEXO AI — Smart Universal Auto Installer
+#  Supports: F-Droid & Play Store Termux (Python 3.10 - 3.14+)
 # ============================================================
 
 RST="\033[0m"
@@ -58,53 +58,57 @@ echo -e "  ${EMERALD}${BOLD}║${RST}    ${CYAN}${BOLD}██║ ╚████
 echo -e "  ${EMERALD}${BOLD}║${RST}    ${CYAN}${BOLD}╚═╝  ╚═══╝${BLUE}╚══════╝${EMERALD}╚═╝  ╚═╝${GOLD} ╚═════╝${RST}     ${EMERALD}${BOLD}║${RST}"
 echo -e "  ${EMERALD}${BOLD}║${RST}                                              ${EMERALD}${BOLD}║${RST}"
 echo -e "  ${EMERALD}${BOLD}╠══════════════════════════════════════════════╣${RST}"
-echo -e "  ${EMERALD}${BOLD}║${RST}  ${GOLD}⚡ UNIVERSAL AUTO SETUP (F-Droid & Play)${RST}    ${EMERALD}${BOLD}║${RST}"
-echo -e "  ${EMERALD}${BOLD}║${RST}  ${MUTED}Version 2.5  ·  Powered by NEXO Systems${RST}     ${EMERALD}${BOLD}║${RST}"
+echo -e "  ${EMERALD}${BOLD}║${RST}  ${GOLD}⚡ SMART AUTO INSTALLER (v3.0)${RST}              ${EMERALD}${BOLD}║${RST}"
+echo -e "  ${EMERALD}${BOLD}║${RST}  ${MUTED}F-Droid & Play Store  ·  NEXO Systems${RST}       ${EMERALD}${BOLD}║${RST}"
 echo -e "  ${EMERALD}${BOLD}╚══════════════════════════════════════════════╝${RST}"
 echo ""
 
-# Non-interactive pkg options (prevents config prompts on fresh Termux)
 export DEBIAN_FRONTEND=noninteractive
 PKG_OPTS="-y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 
-echo -e "  ${BLUE}${BOLD}▸ Initializing Universal Setup${RST}"
+echo -e "  ${BLUE}${BOLD}▸ Initializing Smart Environment${RST}"
 echo -e "  ${MUTED}──────────────────────────────────────────────${RST}"
 
-# Step 1: Update repos (works on both Play Store & F-Droid)
+# Step 1: Update Termux repositories
 run_step "1" "Updating Termux repositories" bash -c "pkg update -y || apt-get update -y"
 
-# Step 2: Install Python, pip, git & prebuilt crypto (NO pip compile errors)
-run_step "2" "Installing Python, Git & PIP" bash -c "pkg install $PKG_OPTS python python-pip git curl || apt-get install $PKG_OPTS python python-pip git curl"
+# Step 2: Install core Termux packages (safe on both Play Store & F-Droid)
+run_step "2" "Installing Python, Git & CURL" bash -c "pkg install $PKG_OPTS python python-pip git curl || apt-get install $PKG_OPTS python python-pip git curl"
 
-# Step 3: Install prebuilt cryptography via pkg (avoids Play Store build crash)
-run_step "3" "Installing security libraries" bash -c "pkg install $PKG_OPTS python-cryptography || true"
+# Step 3: Detect Python version for smart zstd handling
+PY_VER=$(python3 -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')" 2>/dev/null || echo "3.12")
+PY_MINOR=$(echo "$PY_VER" | cut -d'.' -f2)
 
-# Step 4: Install requirements safely (NEVER runs 'pip install --upgrade pip')
-if [ -f "requirements.txt" ]; then
-    run_step "4" "Installing Python dependencies" bash -c "pip install --no-cache-dir -r requirements.txt || pip install --no-cache-dir --break-system-packages -r requirements.txt || python3 -m pip install --no-cache-dir -r requirements.txt"
+if [ "$PY_MINOR" -ge 14 ] 2>/dev/null; then
+    run_step "3" "Python $PY_VER detected (built-in zstd)" bash -c "pkg install $PKG_OPTS python-cryptography || true"
+    BASE_PKGS="requests urllib3 httpx[http2]"
 else
-    run_step "4" "Installing default requests lib" bash -c "pip install --no-cache-dir requests urllib3 || pip install --no-cache-dir --break-system-packages requests urllib3"
+    run_step "3" "Installing security & zstd libs" bash -c "pkg install $PKG_OPTS python-cryptography clang zstd || true"
+    BASE_PKGS="requests urllib3 httpx[http2] zstandard"
 fi
 
-# Step 5: Ensure storage/permissions don't crash if missing
+# Step 4: Install Python dependencies (NEVER runs pip --upgrade pip)
+run_step "4" "Installing Python dependencies" bash -c "pip install --no-cache-dir $BASE_PKGS || pip install --no-cache-dir --break-system-packages $BASE_PKGS || python3 -m pip install --no-cache-dir $BASE_PKGS"
+
+# Step 5: Finalize permissions
 run_step "5" "Finalizing environment" bash -c "chmod +x *.sh 2>/dev/null || true"
 
 echo -e "  ${MUTED}──────────────────────────────────────────────${RST}"
 echo ""
 echo -e "  ${EMERALD}┌──────────────────────────────────────────────┐${RST}"
-echo -e "  ${EMERALD}│${RST}  ${EMERALD}${BOLD}✓ SETUP COMPLETE!${RST}  ${MUTED}Launching NEXO AI...${RST}       ${EMERALD}│${RST}"
+echo -e "  ${EMERALD}│${RST}  ${EMERALD}${BOLD}✓ ALL SYSTEMS READY!${RST}  ${MUTED}Launching NEXO AI...${RST}  ${EMERALD}│${RST}"
 echo -e "  ${EMERALD}└──────────────────────────────────────────────┘${RST}"
 echo ""
 sleep 1
 
 # Auto-launch entry script
-if [ -f "main.py" ]; then
-    exec python3 main.py
-elif [ -f "nexo.py" ]; then
+if [ -f "nexo.py" ]; then
     exec python3 nexo.py
+elif [ -f "main.py" ]; then
+    exec python3 main.py
 else
     echo -e "  ${CRIMSON}┌──────────────────────────────────────────────┐${RST}"
-    echo -e "  ${CRIMSON}│${RST}  ${CRIMSON}${BOLD}✗ ERROR:${RST} ${WHITE}main.py or nexo.py not found!${RST}     ${CRIMSON}│${RST}"
+    echo -e "  ${CRIMSON}│${RST}  ${CRIMSON}${BOLD}✗ ERROR:${RST} ${WHITE}nexo.py or main.py not found!${RST}     ${CRIMSON}│${RST}"
     echo -e "  ${CRIMSON}└──────────────────────────────────────────────┘${RST}"
     echo ""
     exit 1
